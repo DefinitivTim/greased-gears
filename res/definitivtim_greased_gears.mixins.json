@@ -1,0 +1,27 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "de.definitivtim.greasedgears.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CoasterCartPlotScanMixin",
+    "AsyncParallelProcessorMixin",
+    "LunarForecastMixin",
+    "LunarEventMixin",
+    "BulkFermenterInventoryWrapperMixin"
+  ],
+  "client": [
+    "FleroviumBlockBreakingRendererMixin",
+    "TerrainParticleMixin",
+    "SodiumDynamicLightsMixin",
+    "CreateBeltRendererMixin",
+    "CreateDepotRendererMixin",
+    "CreateCrafterRendererMixin",
+    "CreateSawRendererMixin",
+    "CreateDeployerRendererMixin",
+    "CreateFilteringRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

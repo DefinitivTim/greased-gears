@@ -1,0 +1,70 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "definitivtim_greased_gears"
+version = "0.7.0"
+displayName = "DefinitivTim's Greased Gears"
+logoFile = "definitivtim_greased_gears.png"
+description = '''Small, exact tick and render optimisations for modded Minecraft. 0.1.0: Create: Coasters Simulated no longer reads every block of every sub-level several times per tick, sections that cannot contain the searched block are skipped. 0.2.0: the thread check of Async, asked for every random number, no longer builds a stream per call. 0.3.0 (client): Continuity is skipped while block breaking overlays are drawn by Flerovium. 0.4.0 (client): the particles of one broken block share one sprite lookup per tick. 0.5.0 (client): Sodium Dynamic Lights reads its light sources from a snapshot instead of locking for every light lookup, optional distance limit for small parts of Create machines, and a config with an in game editor in the mod list. 0.6.0: Enhanced Celestials keeps the active lunar event for the current day time and the spawn multipliers per event instead of searching its schedule for every spawn check. 0.6.1: crash guard for Create Diesel Generators, a bulk fermenter asked for its items before its inventory is linked behaves like an empty inventory instead of stopping the server.'''
+authors = "DefinitivTim"
+
+[[mixins]]
+config = "definitivtim_greased_gears.mixins.json"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "simulatedcoasters"
+type = "optional"
+versionRange = "[0.1.5,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "async"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "continuity"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "flerovium"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "sodiumdynamiclights"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "create"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
