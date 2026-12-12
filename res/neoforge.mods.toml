@@ -4,10 +4,10 @@ license = "MIT"
 
 [[mods]]
 modId = "definitivtim_greased_gears"
-version = "0.7.0"
+version = "0.11.2"
 displayName = "DefinitivTim's Greased Gears"
 logoFile = "definitivtim_greased_gears.png"
-description = '''Small, exact tick and render optimisations for modded Minecraft. 0.1.0: Create: Coasters Simulated no longer reads every block of every sub-level several times per tick, sections that cannot contain the searched block are skipped. 0.2.0: the thread check of Async, asked for every random number, no longer builds a stream per call. 0.3.0 (client): Continuity is skipped while block breaking overlays are drawn by Flerovium. 0.4.0 (client): the particles of one broken block share one sprite lookup per tick. 0.5.0 (client): Sodium Dynamic Lights reads its light sources from a snapshot instead of locking for every light lookup, optional distance limit for small parts of Create machines, and a config with an in game editor in the mod list. 0.6.0: Enhanced Celestials keeps the active lunar event for the current day time and the spawn multipliers per event instead of searching its schedule for every spawn check. 0.6.1: crash guard for Create Diesel Generators, a bulk fermenter asked for its items before its inventory is linked behaves like an empty inventory instead of stopping the server.'''
+description = '''Small, exact tick and render optimisations for modded Minecraft. 0.1.0: Create: Coasters Simulated no longer reads every block of every sub-level several times per tick, sections that cannot contain the searched block are skipped. 0.2.0: the thread check of Async, asked for every random number, no longer builds a stream per call. 0.3.0 (client): Continuity is skipped while block breaking overlays are drawn by Flerovium. 0.4.0 (client): the particles of one broken block share one sprite lookup per tick. 0.5.0 (client): Sodium Dynamic Lights reads its light sources from a snapshot instead of locking for every light lookup, optional distance limit for small parts of Create machines, and a config with an in game editor in the mod list. 0.6.0: Enhanced Celestials keeps the active lunar event for the current day time and the spawn multipliers per event instead of searching its schedule for every spawn check. 0.6.1: crash guard for Create Diesel Generators, a bulk fermenter asked for its items before its inventory is linked behaves like an empty inventory instead of stopping the server. 0.8.0 (client): Sodium Dynamic Lights sorts its light sources by chunk section once per frame and remembers the light of a block for the rest of the frame, with a test mode that compares against the original; Sophisticated Backpacks reads the render data of a backpack once per change instead of twice per frame. 0.8.1 (client): Sodium's chunk builder threads use the dynamic lights spatial index too, so rebuilding a chunk after placing or breaking a block no longer checks every light source for every block. 0.9.0 (client): Create: Overpressure no longer flushes the whole render buffer after its tube cargo pass in frames where no cargo item was drawn. 0.9.1 (client): the same for Create: Simulated Coasters and SeeU, their flush is skipped in frames where they drew nothing. 0.9.2 (client): the Coasters guard now looks at the bytes really written instead of buffer requests, and an optional debug log shows per guard why a flush was kept. 0.10.0 (client): while Vista renders a live feed or mirror, Flywheel keeps the render origin of the main view (fixes black wedges on Sable sub-levels and the recreation of all visuals per feed frame); Create Aeronautics keeps its hot air framebuffer between feed frames. 0.11.0 (client): Diegesis' idle station scan remembers per block state which station it found, and Hands On resolves its wok block once. 0.11.1: with Iris, a generic guard skips empty buffer flushes of any mod in the entity and block entity render stages; FancyMenu no longer copies every pose change while the world is drawn; Subtle Effects reads its conditional config values once per tick; Curios and Accessories reuse their inventory object and cosmetic armor lookup inside a frame; Loconautics remembers per block state whether a block is contraption controlled; Distant Horizons fills its per-buffer event matrices once per pass; Colorwheel meshes of visuals that leave a Vista feed view are kept for 3 seconds. 0.11.2: the Distant Horizons fixes now reach the NeoForge class of DH 3.4.1, and with Iris the program is no longer switched per LOD buffer; Coasters Engineered's fin flush is left to Iris' regular flush; the Coasters and SeeU guards count vertices instead of summing up bytes; the Curios lookup and Subtle Effects' config values are answered once per frame or tick; the light of a drawn block entity is looked up once per frame.'''
 authors = "DefinitivTim"
 
 [[mixins]]
@@ -67,4 +67,123 @@ modId = "create"
 type = "optional"
 versionRange = "[0,)"
 ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "sophisticatedbackpacks"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "overpressure"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "seeu"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "iris"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "vista"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "colorwheel"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "aeronautics"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "diegesis"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "handson_letsdo"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "fancymenu"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "subtle_effects"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "curios"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "accessories"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "loconautics"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "distanthorizons"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "coastersengineered"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.definitivtim_greased_gears]]
+modId = "fzzy_config"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
 side = "CLIENT"

@@ -13,4 +13,8 @@ public final class Log {
     public static void info(String msg) {
         LOGGER.info(msg);
     }
+
+    public static void warn(String msg) {
+        LOGGER.warn(msg);
+    }
 }
