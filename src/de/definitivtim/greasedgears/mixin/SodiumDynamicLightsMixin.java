@@ -1,7 +1,9 @@
 // © 2026 DefinitivTim
 package de.definitivtim.greasedgears.mixin;
 
+import de.definitivtim.greasedgears.HookStatus;
 import de.definitivtim.greasedgears.config.PerfConfig;
+import de.definitivtim.greasedgears.lights.DynamicLightLookup;
 import de.definitivtim.greasedgears.lights.LightSourceSnapshot;
 import java.util.Set;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
@@ -16,7 +18,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import toni.sodiumdynamiclights.DynamicLightSource;
 
-/** Sodium Dynamic Lights 1.0.10: light lookups read a snapshot of the light sources instead of locking the set. */
+/**
+ * Sodium Dynamic Lights 1.0.9: light lookups read a snapshot of the light sources instead of locking the set (0.5),
+ * and inside a frame use a spatial index and a frame cache (0.8). See DynamicLightLookup.
+ */
 @Pseudo
 @Mixin(targets = "toni.sodiumdynamiclights.SodiumDynamicLights", remap = false)
 public abstract class SodiumDynamicLightsMixin {
@@ -29,22 +34,14 @@ public abstract class SodiumDynamicLightsMixin {
     @Final
     private ReentrantReadWriteLock lightSourcesLock;
 
-    @Shadow(remap = false)
-    public static double maxDynamicLightLevel(BlockPos pos, DynamicLightSource source, double currentLightLevel) {
-        throw new AssertionError();
-    }
-
     @Inject(method = "getDynamicLightLevel", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void dt$lookupFromSnapshot(BlockPos pos, CallbackInfoReturnable<Double> cir) {
-        if (!PerfConfig.lightsFastPath()) {
+        if (!HookStatus.dynamicLightsComplete || !PerfConfig.lightsFastPath()) {
             return;
         }
         DynamicLightSource[] sources = LightSourceSnapshot.get(this.dynamicLightSources, this.lightSourcesLock);
-        double result = 0.0;
-        for (int i = 0; i < sources.length; i++) {
-            result = maxDynamicLightLevel(pos, sources[i], result);
-        }
-        cir.setReturnValue(result < 0.0 ? 0.0 : Math.min(result, 15.0));
+        double result = DynamicLightLookup.lookup(pos, sources, this.dynamicLightSources, this.lightSourcesLock);
+        cir.setReturnValue(Double.doubleToRawLongBits(result) == 0L ? DynamicLightLookup.ZERO : Double.valueOf(result));
     }
 
     @Inject(method = {"addLightSource", "removeLightSource", "clearLightSources", "removeLightSources"},
